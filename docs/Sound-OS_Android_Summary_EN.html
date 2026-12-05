@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sound-OS &amp; Dave — Android Port Executive Summary</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2e;
+      --surface-2: #18223b;
+      --border: #263455;
+      --text: #e6ecf8;
+      --muted: #9fb0d1;
+      --accent: #4f8cff;
+      --accent-2: #22d3ee;
+      --ok: #22c55e;
+      --code-bg: #080c17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #162244 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 28px 20px 56px; }
+    header {
+      background: linear-gradient(135deg, rgba(79,140,255,0.16), rgba(34,211,238,0.10));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .badge {
+      font-size: 12px; padding: 3px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--accent-2); font-weight: 600;
+    }
+    .badge.ok { color: var(--ok); border-color: rgba(34,197,94,0.35); }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .sub { margin: 0; color: var(--muted); font-size: 14px; }
+    section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 22px; margin-bottom: 16px;
+    }
+    h2 { margin: 0 0 10px; font-size: 18px; color: #fff; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .box h3 { margin: 0 0 6px; font-size: 15px; color: var(--accent-2); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); color: var(--accent-2); }
+    code, pre { font-family: Consolas, "Courier New", monospace; }
+    code { background: var(--code-bg); color: #93c5fd; padding: 2px 5px; border-radius: 5px; font-size: 12.5px; }
+    pre {
+      background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; overflow-x: auto; font-size: 12.5px; color: #dbeafe;
+    }
+    .pipeline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; justify-content: center;
+      background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 10px 0;
+    }
+    .node { background: var(--surface-2); border: 1px solid var(--accent); padding: 6px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
+    .arrow { color: var(--accent-2); font-weight: bold; }
+    ul { margin: 6px 0; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badges">
+        <span class="badge ok">Original Repo Untouched (Read-Only)</span>
+        <span class="badge">Kotlin + Jetpack Compose + Material 3</span>
+        <span class="badge">ar-EG + en-US Bilingual</span>
+        <span class="badge">minSdk 26 / targetSdk 35</span>
+      </div>
+      <h1>Sound-OS &amp; Dave — Android Port Executive Summary</h1>
+      <p class="sub">Concise technical overview for Team Lead: architecture, 7-phase delivery, testing strategy, and APK deployment.</p>
+    </header>
+
+    <section>
+      <h2>1. Overview &amp; Repository Isolation</h2>
+      <p>
+        <strong>Sound-OS &amp; Dave</strong> has been ported from Python/Linux to a standalone native Android app in
+        <code>D:\Sound-OS-Android</code>. The original <code>Sound-OS</code> repository remains 100% untouched.
+      </p>
+      <div class="pipeline">
+        <div class="node">AudioRecord (16kHz PCM + RMS VAD)</div>
+        <span class="arrow">&rarr;</span>
+        <div class="node">SttEngine (or Text Bar)</div>
+        <span class="arrow">&rarr;</span>
+        <div class="node">IntentParser (Pure Kotlin)</div>
+        <span class="arrow">&rarr;</span>
+        <div class="node">SafetyLayer (Allow / Confirm / Block)</div>
+        <span class="arrow">&rarr;</span>
+        <div class="node">AndroidExecutor (Typed Results)</div>
+        <span class="arrow">&rarr;</span>
+        <div class="node">Dave Canvas + TTS (Echo-Guard)</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Key Technical Decisions &amp; OS Adaptations</h2>
+      <div class="grid">
+        <div class="box">
+          <h3>Pure Kotlin Core</h3>
+          <p><code>IntentParser</code> (Arabic normalization, compound splitting, Ratcliff/Obershelp fuzzy matching) and <code>SafetyLayer</code> (allowlist, path traversal guard, cooldowns) have zero Android imports.</p>
+        </div>
+        <div class="box">
+          <h3>Android OS Sandboxing</h3>
+          <p><code>close_app</code> and <code>shutdown</code> are marked <code>PARTIAL-BY-DESIGN</code> using an optional <code>AccessibilityService</code> (<code>GLOBAL_ACTION_HOME</code> / <code>GLOBAL_ACTION_POWER_DIALOG</code>) with clear fallback messages.</p>
+        </div>
+        <div class="box">
+          <h3>Audio, STT &amp; Dave UI</h3>
+          <p><code>DaveListeningService</code> runs as a <code>ForegroundService</code> (microphone type). <code>AndroidTtsManager</code> handles <code>ar-EG</code>/<code>en-US</code> with lip-sync and <code>EchoGuard</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. 7-Phase Delivery &amp; Timeline</h2>
+      <table>
+        <thead>
+          <tr><th>Phase</th><th>Scope</th><th>Est. Time</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Phase 1</td><td>Repo audit, <code>REQUIREMENTS_TRACE.md</code>, <code>DECISIONS.md</code>, JDK 17 + SDK 35 setup on <code>D:\DevTools</code></td><td>10–15 min</td></tr>
+          <tr><td>Phase 2</td><td>Gradle skeleton, <code>AndroidManifest.xml</code>, Material 3 theme, RTL + <code>ar</code>/<code>en</code> string resources</td><td>5–10 min</td></tr>
+          <tr><td>Phase 3</td><td>1:1 port of <code>IntentParser</code> &amp; <code>SafetyLayer</code> + JUnit ports of Python tests</td><td>15–25 min</td></tr>
+          <tr><td>Phase 4</td><td><code>AndroidExecutor</code> (interfaces + fakes), <code>DaveAccessibilityService</code>, permission onboarding UI</td><td>15–20 min</td></tr>
+          <tr><td>Phase 5</td><td><code>AudioRecord</code> RMS VAD, <code>ForegroundService</code>, <code>SttEngine</code>, text-injection E2E pipeline test</td><td>15–20 min</td></tr>
+          <tr><td>Phase 6</td><td><code>DaveStateMachine</code> (pure Kotlin + tests), Compose <code>Canvas</code>, <code>TextToSpeech</code> + lip-sync</td><td>15–25 min</td></tr>
+          <tr><td>Phase 7</td><td>Lint, <code>assembleDebug</code>, GitHub Actions CI, <code>README.md</code>, <code>MANUAL_TEST_CHECKLIST.md</code>, audit</td><td>15–20 min</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Total:</strong> ~1.5–2.5 hours build + automated tests; ~30–45 min manual phone QA.</p>
+    </section>
+
+    <section>
+      <h2>4. Testing &amp; Quality Gates</h2>
+      <ul>
+        <li><strong>Automated (JVM):</strong> <code>testDebugUnitTest</code> covers Arabic NLP, compound splitting, safety rules/cooldowns, executor fakes, Dave state machine, and E2E text-injected pipeline.</li>
+        <li><strong>Static Analysis &amp; Build:</strong> <code>lint</code> (zero errors) and <code>assembleDebug</code> producing <code>app-debug.apk</code>.</li>
+        <li><strong>Real Device QA:</strong> Guided by <code>MANUAL_TEST_CHECKLIST.md</code> (live mic, <code>ar-EG</code>/<code>en-US</code> STT &amp; TTS, Echo-Guard, permissions, background service).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Project Location &amp; Phone Installation</h2>
+      <ul>
+        <li><strong>Project Root:</strong> <code>D:\Sound-OS-Android</code></li>
+        <li><strong>APK Output:</strong> <code>D:\Sound-OS-Android\app\build\outputs\apk\debug\app-debug.apk</code></li>
+        <li><strong>CI Workflow:</strong> <code>.github/workflows/android-build.yml</code> (uploads <code>app-debug</code> artifact)</li>
+      </ul>
+      <pre><code># Install via USB (with USB Debugging enabled):
+adb install -r D:\Sound-OS-Android\app\build\outputs\apk\debug\app-debug.apk
+
+# Or copy app-debug.apk to the phone, allow "Install unknown apps", and tap to install.</code></pre>
+      <p><strong>Required Permissions on First Launch:</strong> Microphone (<code>RECORD_AUDIO</code>), Notifications (<code>POST_NOTIFICATIONS</code>), System Settings (<code>WRITE_SETTINGS</code> for brightness), and optional <code>AccessibilityService</code>.</p>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sound-OS &amp; Dave</string>
+    <string name="dave_greeting">Hi, I\'m Dave! How can I help?</string>
+    <string name="state_idle">Ready</string>
+    <string name="state_listening">Listening…</string>
+    <string name="state_thinking">Thinking…</string>
+    <string name="state_speaking">Speaking…</string>
+    <string name="state_error">Something went wrong</string>
+    <string name="state_needs_permission">Permission required</string>
+    <string name="command_hint">Type a command (Arabic or English)…</string>
+    <string name="send_command">Send</string>
+    <string name="tap_to_speak">Tap to Speak</string>
+    <string name="stop_listening">Stop Listening</string>
+    <string name="confirm_title">Confirm Dangerous Action</string>
+    <string name="confirm_yes">Yes, Continue</string>
+    <string name="confirm_no">Cancel</string>
+    <string name="permissions_title">Permissions Setup</string>
+    <string name="perm_mic_title">Microphone Access</string>
+    <string name="perm_mic_desc">Required to hear Egyptian Arabic and English voice commands.</string>
+    <string name="perm_notif_title">Notifications</string>
+    <string name="perm_notif_desc">Required to keep background listening active with a visible notification.</string>
+    <string name="perm_settings_title">Modify System Settings</string>
+    <string name="perm_settings_desc">Optional: lets Dave raise or lower screen brightness.</string>
+    <string name="perm_a11y_title">Accessibility Service (Optional)</string>
+    <string name="perm_a11y_desc">Optional: lets Dave press Home or open the Power Menu for close_app/shutdown.</string>
+    <string name="perm_overlay_title">Floating Dave Bubble (Optional)</string>
+    <string name="perm_overlay_desc">Optional: lets Dave float on top of other apps like on Desktop.</string>
+    <string name="offline_stt">Offline STT</string>
+    <string name="wake_word_bg">Wake Word (BG)</string>
+    <string name="floating_dave">Floating Dave</string>
+    <string name="tap_dave_hint">Tap Dave to talk, or type below</string>
+    <string name="grant_permission">Grant</string>
+    <string name="permission_granted">Granted</string>
+    <string name="continue_to_app">Continue</string>
+    <string name="history_title">Command History</string>
+    <string name="no_history">No commands yet. Try typing or speaking a command.</string>
+    <string name="listening_notification_title">Sound-OS &amp; Dave</string>
+    <string name="listening_notification_body">Listening for voice commands</string>
+</resources>

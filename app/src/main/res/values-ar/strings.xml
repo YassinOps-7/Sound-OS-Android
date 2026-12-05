@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sound-OS &amp; Dave</string>
+    <string name="dave_greeting">أهلاً، أنا ديف! أقدر أساعدك إزاي؟</string>
+    <string name="state_idle">جاهز</string>
+    <string name="state_listening">بسمعك…</string>
+    <string name="state_thinking">بفكر…</string>
+    <string name="state_speaking">بتكلم…</string>
+    <string name="state_error">حصلت مشكلة</string>
+    <string name="state_needs_permission">مطلوب صلاحية</string>
+    <string name="command_hint">اكتب أمر (عربي أو إنجليزي)…</string>
+    <string name="send_command">إرسال</string>
+    <string name="tap_to_speak">اضغط للتحدث</string>
+    <string name="stop_listening">إيقاف الاستماع</string>
+    <string name="confirm_title">تأكيد أمر خطير</string>
+    <string name="confirm_yes">نعم، نفّذ</string>
+    <string name="confirm_no">إلغاء</string>
+    <string name="permissions_title">إعداد الصلاحيات</string>
+    <string name="perm_mic_title">صلاحية الميكروفون</string>
+    <string name="perm_mic_desc">مطلوبة لسماع الأوامر الصوتية بالعربي المصري والإنجليزي.</string>
+    <string name="perm_notif_title">صلاحية الإشعارات</string>
+    <string name="perm_notif_desc">مطلوبة لاستمرار خدمة الاستماع في الخلفية بإشعار واضح.</string>
+    <string name="perm_settings_title">تعديل إعدادات النظام</string>
+    <string name="perm_settings_desc">اختياري: يسمح لديف برفع وخفض سطوع الشاشة.</string>
+    <string name="perm_a11y_title">خدمة إمكانية الوصول (اختياري)</string>
+    <string name="perm_a11y_desc">اختياري: يسمح لديف بالرجوع للشاشة الرئيسية أو فتح قائمة الطاقة.</string>
+    <string name="perm_overlay_title">فقاعة ديف العائمة (اختياري)</string>
+    <string name="perm_overlay_desc">اختياري: يخلي ديف يظهر عائم فوق باقي التطبيقات زي الديسكتوب.</string>
+    <string name="offline_stt">صوت أوفلاين</string>
+    <string name="wake_word_bg">النداء بالخلفية</string>
+    <string name="floating_dave">ديف العائم</string>
+    <string name="tap_dave_hint">اضغط على ديف للتحدث، أو اكتب أمر تحت</string>
+    <string name="grant_permission">تفعيل</string>
+    <string name="permission_granted">مفعّلة</string>
+    <string name="continue_to_app">متابعة</string>
+    <string name="history_title">سجل الأوامر</string>
+    <string name="no_history">لا توجد أوامر بعد. جرّب كتابة أو قول أمر.</string>
+    <string name="listening_notification_title">Sound-OS &amp; Dave</string>
+    <string name="listening_notification_body">في وضع الاستماع للأوامر الصوتية</string>
+</resources>
